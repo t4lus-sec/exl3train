@@ -1,0 +1,137 @@
+{
+  "layer_gib": 3.0750732421875,
+  "full_48l_gib": 147.603515625,
+  "speed_rows": [
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed H-LoRA/ReLoRA (r=16)",
+      "median_ms": 9.582623958587646,
+      "min_ms": 9.499615669250488,
+      "peak_vram_gb": 5.250152111053467,
+      "speedup_vs_mxfp4_qlora": 4.308840686897371,
+      "speedup_vs_mxfp4_direct_sr": 10.125619080882826,
+      "speedup_vs_naive_exl3": 21.764393646386914
+    },
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed PEFT LoRA (r=16)",
+      "median_ms": 8.598367691040039,
+      "min_ms": 8.592639923095703,
+      "peak_vram_gb": 5.418487071990967,
+      "speedup_vs_mxfp4_qlora": 4.802074240559216,
+      "speedup_vs_mxfp4_direct_sr": 11.284700013597984,
+      "speedup_vs_naive_exl3": 24.25576661688133
+    },
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed Direct (fwd+dgrad+wg)",
+      "median_ms": 23.14356803894043,
+      "min_ms": 23.096479415893555,
+      "peak_vram_gb": 13.033080577850342,
+      "speedup_vs_mxfp4_qlora": 1.7840809995471363,
+      "speedup_vs_mxfp4_direct_sr": 4.192525536111859,
+      "speedup_vs_naive_exl3": 9.011575036705032
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed H-LoRA/ReLoRA (r=16)",
+      "median_ms": 19.27393627166748,
+      "min_ms": 19.245567321777344,
+      "peak_vram_gb": 7.333008766174316,
+      "speedup_vs_mxfp4_qlora": 2.5153139097624377,
+      "speedup_vs_mxfp4_direct_sr": 5.4192355172171345,
+      "speedup_vs_naive_exl3": 11.495835457633321
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed PEFT LoRA (r=16)",
+      "median_ms": 16.230640411376953,
+      "min_ms": 16.212223052978516,
+      "peak_vram_gb": 6.443848609924316,
+      "speedup_vs_mxfp4_qlora": 2.9869431378701288,
+      "speedup_vs_mxfp4_direct_sr": 6.435359132643049,
+      "speedup_vs_naive_exl3": 13.65134057462633
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed Direct (fwd+dgrad+wg)",
+      "median_ms": 32.43815994262695,
+      "min_ms": 32.41993713378906,
+      "peak_vram_gb": 14.055419445037842,
+      "speedup_vs_mxfp4_qlora": 1.494536067574304,
+      "speedup_vs_mxfp4_direct_sr": 3.219973025126569,
+      "speedup_vs_naive_exl3": 6.830535406197165
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed H-LoRA/ReLoRA (r=16)",
+      "median_ms": 17.237231254577637,
+      "min_ms": 17.228256225585938,
+      "peak_vram_gb": 6.821717262268066,
+      "speedup_vs_mxfp4_qlora": 2.6187500378294404,
+      "speedup_vs_mxfp4_direct_sr": 5.869852211510474,
+      "speedup_vs_naive_exl3": 12.502007823487913
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed PEFT LoRA (r=16)",
+      "median_ms": 14.715375900268555,
+      "min_ms": 14.688960075378418,
+      "peak_vram_gb": 6.126038551330566,
+      "speedup_vs_mxfp4_qlora": 3.067539715324309,
+      "speedup_vs_mxfp4_direct_sr": 6.875801249368933,
+      "speedup_vs_naive_exl3": 14.64454604901171
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed Direct (fwd+dgrad+wg)",
+      "median_ms": 30.496256828308105,
+      "min_ms": 30.485631942749023,
+      "peak_vram_gb": 13.728911876678467,
+      "speedup_vs_mxfp4_qlora": 1.4801816581666134,
+      "speedup_vs_mxfp4_direct_sr": 3.3177842306889227,
+      "speedup_vs_naive_exl3": 7.066441013179114
+    }
+  ],
+  "offload_4l_4mb_hlora": {
+    "n_layers": 4,
+    "microbatches": 4,
+    "T": 2048,
+    "gpu_resident_ms": 306.87589999979537,
+    "offload_ms": 369.09078000007867,
+    "overhead_pct": 20.27362852551301,
+    "peak_vram_gb": 11.390739440917969,
+    "pinned_sysram_gb": 12.240966796875,
+    "proj_48l_step_s": 4.429089360000944,
+    "proj_48l_tok_per_s": 1849.5901378693914,
+    "manager_summary": {
+      "num_layers": 4,
+      "gpu_resident_layers": 0,
+      "offloaded_layers": 4,
+      "gpu_trellis_mib": 6267.375,
+      "cpu_pinned_mib": 12534.75,
+      "total_h2d_mib": 0.0,
+      "total_d2h_mib": 0.0,
+      "h2d_copies": 0,
+      "h2d_hits": 0
+    }
+  }
+}

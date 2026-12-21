@@ -1,0 +1,246 @@
+{
+  "config": {
+    "mode": "all",
+    "workload": "gpt_oss_120b_3072",
+    "num_layers": 8,
+    "T": 2048,
+    "microbatches": 4,
+    "out": "/content/exl3_train/eval/offload_96_128.json"
+  },
+  "pcie_sweep": [
+    {
+      "size_mb": 64,
+      "h2d_gbps": 56.292039078120645,
+      "d2h_gbps": 56.127726809147084,
+      "bidir_total_gbps": 99.81347163951568,
+      "h2d_overlapped_gbps": 55.88235112854417
+    },
+    {
+      "size_mb": 128,
+      "h2d_gbps": 56.64856486902576,
+      "d2h_gbps": 56.352555818930924,
+      "bidir_total_gbps": 100.73662596186215,
+      "h2d_overlapped_gbps": 56.52556780673461
+    },
+    {
+      "size_mb": 256,
+      "h2d_gbps": 56.686773874270486,
+      "d2h_gbps": 56.41147195391842,
+      "bidir_total_gbps": 101.20271914352449,
+      "h2d_overlapped_gbps": 56.6957534056479
+    },
+    {
+      "size_mb": 512,
+      "h2d_gbps": 56.77489912248923,
+      "d2h_gbps": 56.499931830628505,
+      "bidir_total_gbps": 101.38485677493674,
+      "h2d_overlapped_gbps": 56.6498709531126
+    },
+    {
+      "size_mb": 1024,
+      "h2d_gbps": 56.785017716600954,
+      "d2h_gbps": 56.491920712206785,
+      "bidir_total_gbps": 101.55700478295871,
+      "h2d_overlapped_gbps": 56.850483783933086
+    }
+  ],
+  "capacity_table": [
+    {
+      "method": "BF16 Full-Rank (AdamW FP32)",
+      "total_bytes_per_param": 16.0,
+      "gpu_bytes_per_param": 16.0,
+      "notes": "2B w + 2B g + 12B FP32 master+m+v",
+      "Qwen3-30B-A3B_gb": 464.0,
+      "Qwen3-30B-A3B_status": "  464G OOM",
+      "GPT-OSS-120B_gb": 1856.0,
+      "GPT-OSS-120B_status": " 1856G OOM",
+      "DeepSeek-320B_gb": 4960.0,
+      "DeepSeek-320B_status": " 4960G OOM",
+      "pcie_120b_ms": null
+    },
+    {
+      "method": "BF16 Full-Rank (8-bit Adam)",
+      "total_bytes_per_param": 6.0,
+      "gpu_bytes_per_param": 6.0,
+      "notes": "2B w + 2B g + 2B 8b m+v",
+      "Qwen3-30B-A3B_gb": 174.0,
+      "Qwen3-30B-A3B_status": "174.0G FIT",
+      "GPT-OSS-120B_gb": 696.0,
+      "GPT-OSS-120B_status": "  696G OOM",
+      "DeepSeek-320B_gb": 1860.0,
+      "DeepSeek-320B_status": " 1860G OOM",
+      "pcie_120b_ms": null
+    },
+    {
+      "method": "MXFP4+FP8 Direct (BF16 Master+8bAdam)",
+      "total_bytes_per_param": 4.53,
+      "gpu_bytes_per_param": 4.53,
+      "notes": "0.53B q + 2B master + 2B 8b Adam",
+      "Qwen3-30B-A3B_gb": 131.37,
+      "Qwen3-30B-A3B_status": "131.4G FIT",
+      "GPT-OSS-120B_gb": 525.48,
+      "GPT-OSS-120B_status": "  525G OOM",
+      "DeepSeek-320B_gb": 1404.3000000000002,
+      "DeepSeek-320B_status": " 1404G OOM",
+      "pcie_120b_ms": null
+    },
+    {
+      "method": "NVFP4+FP8 Direct (BF16 Master+8bAdam)",
+      "total_bytes_per_param": 4.56,
+      "gpu_bytes_per_param": 4.56,
+      "notes": "0.56B q + 2B master + 2B 8b Adam",
+      "Qwen3-30B-A3B_gb": 132.23999999999998,
+      "Qwen3-30B-A3B_status": "132.2G FIT",
+      "GPT-OSS-120B_gb": 528.9599999999999,
+      "GPT-OSS-120B_status": "  529G OOM",
+      "DeepSeek-320B_gb": 1413.6,
+      "DeepSeek-320B_status": " 1414G OOM",
+      "pcie_120b_ms": null
+    },
+    {
+      "method": "MXFP4+FP8 Direct (Master-Free SR)",
+      "total_bytes_per_param": 0.531,
+      "gpu_bytes_per_param": 0.531,
+      "notes": "0.53B q only; fwd+bwd stream 2x if offloaded",
+      "Qwen3-30B-A3B_gb": 15.399000000000001,
+      "Qwen3-30B-A3B_status": " 15.4G GPU",
+      "GPT-OSS-120B_gb": 61.596000000000004,
+      "GPT-OSS-120B_status": " 61.6G GPU",
+      "DeepSeek-320B_gb": 164.61,
+      "DeepSeek-320B_status": "164.6G FIT",
+      "pcie_120b_ms": 0.0
+    },
+    {
+      "method": "NVFP4+FP8 Direct (Master-Free SR)",
+      "total_bytes_per_param": 0.563,
+      "gpu_bytes_per_param": 0.563,
+      "notes": "0.56B q only; fwd+bwd stream 2x if offloaded",
+      "Qwen3-30B-A3B_gb": 16.326999999999998,
+      "Qwen3-30B-A3B_status": " 16.3G GPU",
+      "GPT-OSS-120B_gb": 65.30799999999999,
+      "GPT-OSS-120B_status": " 65.3G GPU",
+      "DeepSeek-320B_gb": 174.52999999999997,
+      "DeepSeek-320B_status": "174.5G FIT",
+      "pcie_120b_ms": 0.0
+    },
+    {
+      "method": "Direct EXL3 3.0b EF-EXL3 (INT8 R)",
+      "total_bytes_per_param": 1.39,
+      "gpu_bytes_per_param": 0.38,
+      "notes": "0.38B trellis GPU + 1.01B INT8 R in SysRAM (commit/C)",
+      "Qwen3-30B-A3B_gb": 40.309999999999995,
+      "Qwen3-30B-A3B_status": " 40.3G GPU",
+      "GPT-OSS-120B_gb": 161.23999999999998,
+      "GPT-OSS-120B_status": "161.2G FIT",
+      "DeepSeek-320B_gb": 430.9,
+      "DeepSeek-320B_status": "  431G OOM",
+      "pcie_120b_ms": 515.8050693261849
+    },
+    {
+      "method": "Direct EXL3 3.0b EF-EXL3 (INT4 R)",
+      "total_bytes_per_param": 0.91,
+      "gpu_bytes_per_param": 0.38,
+      "notes": "0.38B trellis GPU + 0.53B INT4 R in SysRAM (commit/C)",
+      "Qwen3-30B-A3B_gb": 26.39,
+      "Qwen3-30B-A3B_status": " 26.4G GPU",
+      "GPT-OSS-120B_gb": 105.56,
+      "GPT-OSS-120B_status": "105.6G FIT",
+      "DeepSeek-320B_gb": 282.1,
+      "DeepSeek-320B_status": "  282G OOM",
+      "pcie_120b_ms": 270.6699868741367
+    },
+    {
+      "method": "Direct EXL3 3.5b EF-EXL3 (INT4 R)",
+      "total_bytes_per_param": 0.97,
+      "gpu_bytes_per_param": 0.44,
+      "notes": "0.44B trellis GPU + 0.53B INT4 R in SysRAM",
+      "Qwen3-30B-A3B_gb": 28.13,
+      "Qwen3-30B-A3B_status": " 28.1G GPU",
+      "GPT-OSS-120B_gb": 112.52,
+      "GPT-OSS-120B_status": "112.5G FIT",
+      "DeepSeek-320B_gb": 300.7,
+      "DeepSeek-320B_status": "  301G OOM",
+      "pcie_120b_ms": 270.66998687413667
+    },
+    {
+      "method": "Direct EXL3 3.0b ReLoRA-EXL3 + suh/svh",
+      "total_bytes_per_param": 0.43,
+      "gpu_bytes_per_param": 0.38,
+      "notes": "0.38B trellis + 0.05B LoRA/scales -> fits 320B!",
+      "Qwen3-30B-A3B_gb": 12.47,
+      "Qwen3-30B-A3B_status": " 12.5G GPU",
+      "GPT-OSS-120B_gb": 49.88,
+      "GPT-OSS-120B_status": " 49.9G GPU",
+      "DeepSeek-320B_gb": 133.3,
+      "DeepSeek-320B_status": "133.3G FIT",
+      "pcie_120b_ms": 0.0
+    },
+    {
+      "method": "Direct EXL3 2.5b ReLoRA-EXL3 + suh/svh",
+      "total_bytes_per_param": 0.37,
+      "gpu_bytes_per_param": 0.31,
+      "notes": "0.31B trellis + 0.06B LoRA/scales -> fits 320B!",
+      "Qwen3-30B-A3B_gb": 10.73,
+      "Qwen3-30B-A3B_status": " 10.7G GPU",
+      "GPT-OSS-120B_gb": 42.92,
+      "GPT-OSS-120B_status": " 42.9G GPU",
+      "DeepSeek-320B_gb": 114.7,
+      "DeepSeek-320B_status": "114.7G FIT",
+      "pcie_120b_ms": 0.0
+    },
+    {
+      "method": "Direct EXL3 3.0b Master-Free SR",
+      "total_bytes_per_param": 0.38,
+      "gpu_bytes_per_param": 0.38,
+      "notes": "0.38B trellis only (33% less PCIe than NVFP4 SR)",
+      "Qwen3-30B-A3B_gb": 11.02,
+      "Qwen3-30B-A3B_status": " 11.0G GPU",
+      "GPT-OSS-120B_gb": 44.08,
+      "GPT-OSS-120B_status": " 44.1G GPU",
+      "DeepSeek-320B_gb": 117.8,
+      "DeepSeek-320B_status": "117.8G FIT",
+      "pcie_120b_ms": 0.0
+    }
+  ],
+  "live_streaming": {
+    "workload": "gpt_oss_120b_3072",
+    "num_layers": 8,
+    "T": 2048,
+    "microbatches": 4,
+    "streaming_runs": [
+      {
+        "bpw": 2.5,
+        "layer_mb": 1083.75,
+        "sysram_gb": 8.466796875,
+        "peak_gpu_vram_gb": 3.2067017555236816,
+        "gpu_resident_ms": 157.85103600001094,
+        "offload_overlapped_ms": 179.6296109996547,
+        "offload_overhead_pct": 13.796916099836205,
+        "per_layer_offload_ms": 22.453701374956836,
+        "effective_pcie_gbps": 50.61055284486184
+      },
+      {
+        "bpw": 3.0,
+        "layer_mb": 1299.75,
+        "sysram_gb": 10.154296875,
+        "peak_gpu_vram_gb": 3.81314754486084,
+        "gpu_resident_ms": 157.20247699982792,
+        "offload_overlapped_ms": 211.6947159997835,
+        "offload_overhead_pct": 34.66372797676416,
+        "per_layer_offload_ms": 26.46183949997294,
+        "effective_pcie_gbps": 51.503851650275244
+      },
+      {
+        "bpw": 3.5,
+        "layer_mb": 1515.75,
+        "sysram_gb": 11.841796875,
+        "peak_gpu_vram_gb": 4.36319637298584,
+        "gpu_resident_ms": 164.1797380002572,
+        "offload_overlapped_ms": 244.29733199986003,
+        "offload_overhead_pct": 48.79870986240538,
+        "per_layer_offload_ms": 30.537166499982504,
+        "effective_pcie_gbps": 52.04736569127691
+      }
+    ]
+  }
+}

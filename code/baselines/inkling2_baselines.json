@@ -1,0 +1,481 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "capacity_218gb": {
+    "n_params_routed_B": 587.07,
+    "vram_gb": 96.0,
+    "sysram_gb": 122.0,
+    "dense_acts_os_gib": 28.0,
+    "exl3_trellis_gib": 147.0,
+    "exl3_scales_gib": 0.712,
+    "headroom_gib": 42.2,
+    "pcie_stream_147gib_s": 2.8,
+    "rows": [
+      {
+        "method": "BF16 Direct (FP32 master + AdamW)",
+        "weights_gib": 1093.5,
+        "opt_state_gib": 6561.0,
+        "total_with_dense_gib": 7682.5,
+        "fits_218gb": false,
+        "single_layer_gib": 159.5,
+        "notes": "Even 1 single layer (159.5 GiB) OOMs 96 GB VRAM! Full model = 7,683 GiB (35x OOM)."
+      },
+      {
+        "method": "MXFP4+FP8 Direct (FP32 master + AdamW)",
+        "weights_gib": 290.5,
+        "opt_state_gib": 7107.8,
+        "total_with_dense_gib": 7426.2,
+        "fits_218gb": false,
+        "single_layer_gib": 154.1,
+        "notes": "154.1 GiB/layer (OOMs 96 GB!). Full 587B = 7,426 GiB (34x OOM)."
+      },
+      {
+        "method": "NVFP4+FP8 Direct (BF16 master + 8b Adam)",
+        "weights_gib": 307.5,
+        "opt_state_gib": 2733.8,
+        "total_with_dense_gib": 3069.3,
+        "fits_218gb": false,
+        "single_layer_gib": 63.4,
+        "notes": "Full 587B = 3,069 GiB (14x OOM on 218 GB)."
+      },
+      {
+        "method": "MXFP4+FP8 Direct (Master-Free SR)",
+        "weights_gib": 290.5,
+        "opt_state_gib": 0.0,
+        "total_with_dense_gib": 318.5,
+        "fits_218gb": false,
+        "single_layer_gib": 6.1,
+        "notes": "Weights alone = 290.5 GiB -> 318.5 GiB total (STILL OOMs 218 GB by 100 GiB!)."
+      },
+      {
+        "method": "NVFP4+FP8 Direct (Master-Free SR)",
+        "weights_gib": 307.5,
+        "opt_state_gib": 0.0,
+        "total_with_dense_gib": 335.5,
+        "fits_218gb": false,
+        "single_layer_gib": 6.4,
+        "notes": "Weights alone = 307.5 GiB -> 335.5 GiB total (STILL OOMs 218 GB by 118 GiB!)."
+      },
+      {
+        "method": "EXL3 2.15b Mixed-Tier + Dense EF-INT4 (all 100% exp)",
+        "weights_gib": 147.8,
+        "opt_state_gib": 290.5,
+        "total_with_dense_gib": 466.2,
+        "fits_218gb": false,
+        "single_layer_gib": 9.13,
+        "notes": "Dense INT4 residual across all 587B = 290.5 GiB -> 466 GiB total (does NOT fit RAM; needs NVMe or hot subset)."
+      },
+      {
+        "method": "EXL3 2.15b Mixed-Tier + Online ReLoRA-EXL3 (r=8, 8b-opt) + suh/svh",
+        "weights_gib": 147.8,
+        "opt_state_gib": 13.5,
+        "total_with_dense_gib": 189.3,
+        "fits_218gb": true,
+        "single_layer_gib": 3.36,
+        "notes": "FITS 218 GB with ~28.7 GiB spare! Zero NVMe swap, full 18,432 experts!"
+      },
+      {
+        "method": "EXL3 2.15b Mixed-Tier + Online ReLoRA-EXL3 (r=16, 8b-opt) + suh/svh",
+        "weights_gib": 147.8,
+        "opt_state_gib": 24.9,
+        "total_with_dense_gib": 200.7,
+        "fits_218gb": true,
+        "single_layer_gib": 3.6,
+        "notes": "FITS 218 GB with ~17.3 GiB spare! Zero NVMe swap!"
+      },
+      {
+        "method": "EXL3 2.15b Mixed-Tier + Hot-10% Sparse EF-INT4 + suh/svh",
+        "weights_gib": 147.8,
+        "opt_state_gib": 31.2,
+        "total_with_dense_gib": 206.9,
+        "fits_218gb": true,
+        "single_layer_gib": 3.73,
+        "notes": "Full-rank EF-INT4 on top 10% hot experts (29.1 GiB) + suh/svh (2.1 GiB): FITS 218 GB!"
+      },
+      {
+        "method": "EXL3 2.15b Mixed-Tier + Layer-Major NVMe-Streamed EF-INT4",
+        "weights_gib": 147.8,
+        "opt_state_gib": 8.2,
+        "total_with_dense_gib": 184.0,
+        "fits_218gb": true,
+        "single_layer_gib": 9.13,
+        "notes": "Streams 6.05 GiB/layer INT4 residual from NVMe per layer (0 persistent RAM); full-rank ALL 18,432 experts!"
+      }
+    ]
+  },
+  "verification_and_quality": {
+    "situ_softcap_parity": {
+      "fwd_triton_snr_db": 52.33,
+      "dg_analytic_rel_l2": 1.4517918557104745e-07,
+      "du_analytic_rel_l2": 8.61530034487498e-08,
+      "dg_triton_snr_db": 50.58,
+      "du_triton_snr_db": 51.33
+    },
+    "mixed_tier_avg_bpw": 2.146,
+    "inkd_v2_keys_verified": true,
+    "quality_zipf_hot_aligned": {
+      "exl3_mixed_2.15bpw_targetA": {
+        "Y_snr_db": 9.14,
+        "Y_cos": 0.93714,
+        "dX_snr_db": 8.21,
+        "dX_cos": 0.921489,
+        "dprob_cos": 0.934671
+      },
+      "mxfp4_fp8_4.25bpw": {
+        "Y_snr_db": 7.99,
+        "Y_cos": 0.92062,
+        "dX_snr_db": 8.73,
+        "dX_cos": 0.931374,
+        "dprob_cos": 0.922947
+      },
+      "nvfp4_fp8_4.50bpw": {
+        "Y_snr_db": 12.49,
+        "Y_cos": 0.971903,
+        "dX_snr_db": 12.77,
+        "dX_cos": 0.973582,
+        "dprob_cos": 0.971857
+      }
+    }
+  },
+  "speed_benchmarks": {
+    "inkling2_k8_T512_zipf": {
+      "E": 384,
+      "H": 4608,
+      "I": 2304,
+      "k": 8,
+      "T": 512,
+      "routing": "sigmoid_zipf",
+      "skew": {
+        "active_experts": 180,
+        "min_me": 0,
+        "median_me": 0.0,
+        "mean_me": 10.666666984558105,
+        "p90_me": 20.099971771240234,
+        "max_me": 320,
+        "max_over_mean": 29.999999105930353
+      },
+      "roofline_ms": {
+        "bf16": {
+          "fwd_hbm_ms": 16.844727057534246,
+          "fwd_comp_ms": 0.6902626011428571,
+          "fwd_ms": 16.844727057534246,
+          "dgrad_hbm_ms": 16.844727057534246,
+          "dgrad_comp_ms": 0.6902626011428571,
+          "dgrad_ms": 16.844727057534246,
+          "wgrad_ms": 16.79948028493151,
+          "fwd_dgrad_ms": 33.68945411506849,
+          "total_direct_ms": 50.488934400000005
+        },
+        "mxfp4_fp8": {
+          "fwd_hbm_ms": 4.540836821917808,
+          "fwd_comp_ms": 0.20194989414241485,
+          "fwd_ms": 4.540836821917808,
+          "dgrad_hbm_ms": 8.467610301369863,
+          "dgrad_comp_ms": 0.3674919200450704,
+          "dgrad_ms": 8.467610301369863,
+          "wgrad_ms": 16.79948028493151,
+          "fwd_dgrad_ms": 13.00844712328767,
+          "total_direct_ms": 29.80792740821918
+        },
+        "nvfp4_fp8": {
+          "fwd_hbm_ms": 4.802621720547945,
+          "fwd_comp_ms": 0.20194989414241485,
+          "fwd_ms": 4.802621720547945,
+          "dgrad_hbm_ms": 8.467610301369863,
+          "dgrad_comp_ms": 0.3674919200450704,
+          "dgrad_ms": 8.467610301369863,
+          "wgrad_ms": 16.79948028493151,
+          "fwd_dgrad_ms": 13.270232021917808,
+          "total_direct_ms": 30.06971230684932
+        },
+        "exl3_mixed_2.15b_i8": {
+          "fwd_hbm_ms": 2.3418436734246573,
+          "fwd_comp_ms": 0.3977427793170732,
+          "fwd_ms": 2.3418436734246573,
+          "dgrad_hbm_ms": 2.3418436734246573,
+          "dgrad_comp_ms": 0.3977427793170732,
+          "dgrad_ms": 2.3418436734246573,
+          "wgrad_ms": 16.79948028493151,
+          "fwd_dgrad_ms": 4.6836873468493145,
+          "total_direct_ms": 21.483167631780823
+        }
+      },
+      "timings_ms": {
+        "bf16_qlora": {
+          "step_ms": 26.52,
+          "weight_gb": 24.46
+        },
+        "bf16_direct_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 41.23,
+          "fp32_adamw_oom_102gb": true,
+          "fp32_adamw_hbm_floor_ms": 284.8,
+          "est_total_if_fit_ms": 326.03
+        },
+        "mxfp4_fp8_qlora": {
+          "step_ms": 41.29,
+          "weight_gb": 6.5
+        },
+        "mxfp4_fp8_qlora_cached": {
+          "step_ms": 9.93,
+          "weight_gb": 18.73
+        },
+        "mxfp4_fp8_direct_sr": {
+          "step_ms": 97.03,
+          "weight_gb": 6.5,
+          "full_587b_oom_218gb": true
+        },
+        "mxfp4_fp8_direct_master_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 24.35,
+          "fp32_adamw_oom_102gb": true
+        },
+        "nvfp4_fp8_qlora": {
+          "step_ms": 36.43,
+          "weight_gb": 6.88
+        },
+        "nvfp4_fp8_qlora_cached": {
+          "step_ms": 10.28,
+          "weight_gb": 19.11
+        },
+        "nvfp4_fp8_direct_sr": {
+          "step_ms": 91.22,
+          "weight_gb": 6.88,
+          "full_587b_oom_218gb": true
+        },
+        "nvfp4_fp8_direct_master_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 24.69,
+          "fp32_adamw_oom_102gb": true
+        },
+        "naive_exl3_2.15b_qlora": {
+          "step_ms": 208.56,
+          "weight_gb": 3.3
+        }
+      }
+    },
+    "inkling2_k8_T2048_zipf": {
+      "E": 384,
+      "H": 4608,
+      "I": 2304,
+      "k": 8,
+      "T": 2048,
+      "routing": "sigmoid_zipf",
+      "skew": {
+        "active_experts": 226,
+        "min_me": 0,
+        "median_me": 2.0,
+        "mean_me": 42.66666793823242,
+        "p90_me": 77.69998931884766,
+        "max_me": 1942,
+        "max_over_mean": 45.51562364352871
+      },
+      "roofline_ms": {
+        "bf16": {
+          "fwd_hbm_ms": 17.116207693150685,
+          "fwd_comp_ms": 2.7610504045714284,
+          "fwd_ms": 17.116207693150685,
+          "dgrad_hbm_ms": 17.116207693150685,
+          "dgrad_comp_ms": 2.7610504045714284,
+          "dgrad_ms": 17.116207693150685,
+          "wgrad_ms": 16.935220602739726,
+          "fwd_dgrad_ms": 34.23241538630137,
+          "total_direct_ms": 51.167635989041095
+        },
+        "mxfp4_fp8": {
+          "fwd_hbm_ms": 4.812317457534246,
+          "fwd_comp_ms": 0.8077995765696594,
+          "fwd_ms": 4.812317457534246,
+          "dgrad_hbm_ms": 8.739090936986301,
+          "dgrad_comp_ms": 1.4699676801802817,
+          "dgrad_ms": 8.739090936986301,
+          "wgrad_ms": 16.935220602739726,
+          "fwd_dgrad_ms": 13.551408394520546,
+          "total_direct_ms": 30.486628997260272
+        },
+        "nvfp4_fp8": {
+          "fwd_hbm_ms": 5.074102356164383,
+          "fwd_comp_ms": 0.8077995765696594,
+          "fwd_ms": 5.074102356164383,
+          "dgrad_hbm_ms": 8.739090936986301,
+          "dgrad_comp_ms": 1.4699676801802817,
+          "dgrad_ms": 8.739090936986301,
+          "wgrad_ms": 16.935220602739726,
+          "fwd_dgrad_ms": 13.813193293150684,
+          "total_direct_ms": 30.74841389589041
+        },
+        "exl3_mixed_2.15b_i8": {
+          "fwd_hbm_ms": 2.613324309041096,
+          "fwd_comp_ms": 1.5909711172682928,
+          "fwd_ms": 2.613324309041096,
+          "dgrad_hbm_ms": 2.613324309041096,
+          "dgrad_comp_ms": 1.5909711172682928,
+          "dgrad_ms": 2.613324309041096,
+          "wgrad_ms": 16.935220602739726,
+          "fwd_dgrad_ms": 5.226648618082192,
+          "total_direct_ms": 22.161869220821917
+        }
+      },
+      "timings_ms": {
+        "bf16_qlora": {
+          "step_ms": 39.72,
+          "weight_gb": 24.46
+        },
+        "bf16_direct_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 54.29,
+          "fp32_adamw_oom_102gb": true,
+          "fp32_adamw_hbm_floor_ms": 284.8,
+          "est_total_if_fit_ms": 339.09
+        },
+        "mxfp4_fp8_qlora": {
+          "step_ms": 48.48,
+          "weight_gb": 6.5
+        },
+        "mxfp4_fp8_qlora_cached": {
+          "step_ms": 17.28,
+          "weight_gb": 18.73
+        },
+        "mxfp4_fp8_direct_sr": {
+          "step_ms": 104.45,
+          "weight_gb": 6.5,
+          "full_587b_oom_218gb": true
+        },
+        "mxfp4_fp8_direct_master_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 31.77,
+          "fp32_adamw_oom_102gb": true
+        },
+        "nvfp4_fp8_qlora": {
+          "step_ms": 44.27,
+          "weight_gb": 6.88
+        },
+        "nvfp4_fp8_qlora_cached": {
+          "step_ms": 18.24,
+          "weight_gb": 19.11
+        },
+        "nvfp4_fp8_direct_sr": {
+          "step_ms": 99.18,
+          "weight_gb": 6.88,
+          "full_587b_oom_218gb": true
+        },
+        "nvfp4_fp8_direct_master_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 32.73,
+          "fp32_adamw_oom_102gb": true
+        },
+        "naive_exl3_2.15b_qlora": {
+          "step_ms": 221.57,
+          "weight_gb": 3.3
+        }
+      }
+    },
+    "inkling2_k6_T2048_zipf": {
+      "E": 384,
+      "H": 4608,
+      "I": 2304,
+      "k": 6,
+      "T": 2048,
+      "routing": "sigmoid_zipf",
+      "skew": {
+        "active_experts": 197,
+        "min_me": 0,
+        "median_me": 1.0,
+        "mean_me": 32.0,
+        "p90_me": 56.39998245239258,
+        "max_me": 1908,
+        "max_over_mean": 59.625
+      },
+      "roofline_ms": {
+        "bf16": {
+          "fwd_hbm_ms": 17.025714147945205,
+          "fwd_comp_ms": 2.0707878034285714,
+          "fwd_ms": 17.025714147945205,
+          "dgrad_hbm_ms": 17.025714147945205,
+          "dgrad_comp_ms": 2.0707878034285714,
+          "dgrad_ms": 17.025714147945205,
+          "wgrad_ms": 16.889973830136988,
+          "fwd_dgrad_ms": 34.05142829589041,
+          "total_direct_ms": 50.9414021260274
+        },
+        "mxfp4_fp8": {
+          "fwd_hbm_ms": 4.721823912328767,
+          "fwd_comp_ms": 0.6058496824272446,
+          "fwd_ms": 4.721823912328767,
+          "dgrad_hbm_ms": 8.648597391780822,
+          "dgrad_comp_ms": 1.1024757601352113,
+          "dgrad_ms": 8.648597391780822,
+          "wgrad_ms": 16.889973830136988,
+          "fwd_dgrad_ms": 13.370421304109588,
+          "total_direct_ms": 30.260395134246576
+        },
+        "nvfp4_fp8": {
+          "fwd_hbm_ms": 4.983608810958904,
+          "fwd_comp_ms": 0.6058496824272446,
+          "fwd_ms": 4.983608810958904,
+          "dgrad_hbm_ms": 8.648597391780822,
+          "dgrad_comp_ms": 1.1024757601352113,
+          "dgrad_ms": 8.648597391780822,
+          "wgrad_ms": 16.889973830136988,
+          "fwd_dgrad_ms": 13.632206202739725,
+          "total_direct_ms": 30.52218003287671
+        },
+        "exl3_mixed_2.15b_i8": {
+          "fwd_hbm_ms": 2.5228307638356164,
+          "fwd_comp_ms": 1.1932283379512194,
+          "fwd_ms": 2.5228307638356164,
+          "dgrad_hbm_ms": 2.5228307638356164,
+          "dgrad_comp_ms": 1.1932283379512194,
+          "dgrad_ms": 2.5228307638356164,
+          "wgrad_ms": 16.889973830136988,
+          "fwd_dgrad_ms": 5.045661527671233,
+          "total_direct_ms": 21.93563535780822
+        }
+      },
+      "timings_ms": {
+        "bf16_qlora": {
+          "step_ms": 33.78,
+          "weight_gb": 24.46
+        },
+        "bf16_direct_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 48.44,
+          "fp32_adamw_oom_102gb": true,
+          "fp32_adamw_hbm_floor_ms": 284.8,
+          "est_total_if_fit_ms": 333.24
+        },
+        "mxfp4_fp8_qlora": {
+          "step_ms": 45.14,
+          "weight_gb": 6.5
+        },
+        "mxfp4_fp8_qlora_cached": {
+          "step_ms": 13.92,
+          "weight_gb": 18.73
+        },
+        "mxfp4_fp8_direct_sr": {
+          "step_ms": 101.18,
+          "weight_gb": 6.5,
+          "full_587b_oom_218gb": true
+        },
+        "mxfp4_fp8_direct_master_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 28.48,
+          "fp32_adamw_oom_102gb": true
+        },
+        "nvfp4_fp8_qlora": {
+          "step_ms": 40.95,
+          "weight_gb": 6.88
+        },
+        "nvfp4_fp8_qlora_cached": {
+          "step_ms": 14.57,
+          "weight_gb": 19.11
+        },
+        "nvfp4_fp8_direct_sr": {
+          "step_ms": 95.9,
+          "weight_gb": 6.88,
+          "full_587b_oom_218gb": true
+        },
+        "nvfp4_fp8_direct_master_fwd_bwd_wgrad": {
+          "fwd_bwd_wgrad_ms": 29.14,
+          "fp32_adamw_oom_102gb": true
+        },
+        "naive_exl3_2.15b_qlora": {
+          "step_ms": 215.5,
+          "weight_gb": 3.3
+        }
+      }
+    }
+  },
+  "elapsed_s": 35.1
+}

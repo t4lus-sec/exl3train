@@ -1,0 +1,587 @@
+{
+  "config": {
+    "dataset": "gsm8k",
+    "track": "direct",
+    "steps": 60,
+    "eval_batches": 24,
+    "batch_size": 4,
+    "seq_len": 512,
+    "num_layers": 16,
+    "lora_rank": 16,
+    "lr_direct": 3e-05,
+    "lr_lora": 0.0003,
+    "seed": 42,
+    "arms": "direct_bf16,direct_mxfp4_fp8_master,direct_mxfp4_fp8_sr,direct_nvfp4_fp8_master,direct_nvfp4_fp8_sr,direct_fp8,direct_exl3_1.5_reloramuon,direct_exl3_3.5_reloramuon,bf16_lora,mxfp4_fp8_lora,nvfp4_fp8_lora,nf4_lora,int8_lora,naive_exl3_3.0_lora,direct_exl3_2.5_peft,direct_exl3_3.0_peft,direct_exl3_3.5_peft,direct_exl3_4.0_peft,direct_exl3_3.0_hlora,direct_exl3_3.5_hlora",
+    "out": "/content/exl3_train/eval/olmoe_matched_baselines_and_qlora.json"
+  },
+  "results": [
+    {
+      "arm": "direct_bf16",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 6442450944,
+      "expert_state_vram_gb": 12.0,
+      "peak_train_vram_gb": 50.7607798576355,
+      "median_step_ms": 244.2625940002472,
+      "tokens_per_sec": 8384.419269689437,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.503029950226592,
+        "ppl": 4.495288958239374,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.7006275252635177,
+        "ppl": 2.015016784747623,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.8637406826019287,
+          "step_ms": 306.93435499961197
+        },
+        {
+          "step": 10,
+          "loss": 0.8358566761016846,
+          "step_ms": 244.82886400073767
+        },
+        {
+          "step": 20,
+          "loss": 0.5761940479278564,
+          "step_ms": 244.67384300078265
+        },
+        {
+          "step": 30,
+          "loss": 0.5659707188606262,
+          "step_ms": 243.60307400093006
+        },
+        {
+          "step": 40,
+          "loss": 0.704143762588501,
+          "step_ms": 244.78610400001344
+        },
+        {
+          "step": 50,
+          "loss": 0.8392029404640198,
+          "step_ms": 243.97681299888063
+        },
+        {
+          "step": 60,
+          "loss": 0.81265789270401,
+          "step_ms": 243.66735399962636
+        }
+      ]
+    },
+    {
+      "arm": "direct_mxfp4_fp8_master",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 6442450944,
+      "expert_state_vram_gb": 21.1875,
+      "peak_train_vram_gb": 60.079261302948,
+      "median_step_ms": 261.0178964996521,
+      "tokens_per_sec": 7846.205288849723,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.5490138146463,
+        "ppl": 4.706826090046689,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.7262926353730051,
+        "ppl": 2.0674017701515526,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.9423716068267822,
+          "step_ms": 286.4147309992404
+        },
+        {
+          "step": 10,
+          "loss": 0.8620914220809937,
+          "step_ms": 260.89991699882376
+        },
+        {
+          "step": 20,
+          "loss": 0.5855870246887207,
+          "step_ms": 261.06076699943515
+        },
+        {
+          "step": 30,
+          "loss": 0.5652886629104614,
+          "step_ms": 261.0983659997146
+        },
+        {
+          "step": 40,
+          "loss": 0.7180287837982178,
+          "step_ms": 261.10023700130114
+        },
+        {
+          "step": 50,
+          "loss": 0.8850526809692383,
+          "step_ms": 260.98577700031456
+        },
+        {
+          "step": 60,
+          "loss": 0.8612817525863647,
+          "step_ms": 260.7674959999713
+        }
+      ]
+    },
+    {
+      "arm": "direct_mxfp4_fp8_sr",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 0,
+      "expert_state_vram_gb": 3.1875,
+      "peak_train_vram_gb": 19.096517086029053,
+      "median_step_ms": 268.8454579993049,
+      "tokens_per_sec": 7617.759344869776,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.5482528945069107,
+        "ppl": 4.703245933561498,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 1.0027504172928685,
+        "ppl": 2.725768528862445,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.9668347835540771,
+          "step_ms": 271.6203990003123
+        },
+        {
+          "step": 10,
+          "loss": 1.2512195110321045,
+          "step_ms": 269.0891879992705
+        },
+        {
+          "step": 20,
+          "loss": 0.9436965584754944,
+          "step_ms": 268.87971899850527
+        },
+        {
+          "step": 30,
+          "loss": 0.9014764428138733,
+          "step_ms": 268.7442579990602
+        },
+        {
+          "step": 40,
+          "loss": 1.1097935438156128,
+          "step_ms": 269.0634079990559
+        },
+        {
+          "step": 50,
+          "loss": 1.1295816898345947,
+          "step_ms": 268.7575279996963
+        },
+        {
+          "step": 60,
+          "loss": 1.0291953086853027,
+          "step_ms": 268.59562800018466
+        }
+      ]
+    },
+    {
+      "arm": "direct_nvfp4_fp8_master",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 6442450944,
+      "expert_state_vram_gb": 21.37500762939453,
+      "peak_train_vram_gb": 60.29479455947876,
+      "median_step_ms": 287.8090260001045,
+      "tokens_per_sec": 7115.829647397009,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.516494790473695,
+        "ppl": 4.556226643350315,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.7103659004106796,
+        "ppl": 2.0347356330587547,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.9119799137115479,
+          "step_ms": 307.0031349998317
+        },
+        {
+          "step": 10,
+          "loss": 0.8346301913261414,
+          "step_ms": 287.7433710000332
+        },
+        {
+          "step": 20,
+          "loss": 0.5643137693405151,
+          "step_ms": 288.07912100091926
+        },
+        {
+          "step": 30,
+          "loss": 0.5815945267677307,
+          "step_ms": 287.5811120011349
+        },
+        {
+          "step": 40,
+          "loss": 0.7107737064361572,
+          "step_ms": 287.9468020000786
+        },
+        {
+          "step": 50,
+          "loss": 0.8165990114212036,
+          "step_ms": 287.76359200128354
+        },
+        {
+          "step": 60,
+          "loss": 0.8211311101913452,
+          "step_ms": 287.6346810007817
+        }
+      ]
+    },
+    {
+      "arm": "direct_nvfp4_fp8_sr",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 0,
+      "expert_state_vram_gb": 3.3750076293945312,
+      "peak_train_vram_gb": 19.283055782318115,
+      "median_step_ms": 265.36821799982135,
+      "tokens_per_sec": 7717.578297192238,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.5167587211590718,
+        "ppl": 4.557429330077011,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.9876517741178665,
+        "ppl": 2.684922260057089,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.8762757778167725,
+          "step_ms": 267.4952380002651
+        },
+        {
+          "step": 10,
+          "loss": 1.2133774757385254,
+          "step_ms": 265.2429869995103
+        },
+        {
+          "step": 20,
+          "loss": 0.9449267983436584,
+          "step_ms": 265.61216699883516
+        },
+        {
+          "step": 30,
+          "loss": 0.8851192593574524,
+          "step_ms": 265.30501799970807
+        },
+        {
+          "step": 40,
+          "loss": 1.0948350429534912,
+          "step_ms": 265.5817080012639
+        },
+        {
+          "step": 50,
+          "loss": 1.110377311706543,
+          "step_ms": 265.2596679999988
+        },
+        {
+          "step": 60,
+          "loss": 0.9955086708068848,
+          "step_ms": 265.27255800101557
+        }
+      ]
+    },
+    {
+      "arm": "direct_fp8",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 6442450944,
+      "expert_state_vram_gb": 24.0,
+      "peak_train_vram_gb": 62.906409740448,
+      "median_step_ms": 265.2597374999459,
+      "tokens_per_sec": 7720.7344744523,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.5057719406835692,
+        "ppl": 4.5076319120616315,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.7024104420279642,
+        "ppl": 2.018612596517806,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.872126579284668,
+          "step_ms": 284.0043300002435
+        },
+        {
+          "step": 10,
+          "loss": 0.8422389030456543,
+          "step_ms": 265.1517579997744
+        },
+        {
+          "step": 20,
+          "loss": 0.5641095042228699,
+          "step_ms": 265.39024699923175
+        },
+        {
+          "step": 30,
+          "loss": 0.560685396194458,
+          "step_ms": 265.0678469999548
+        },
+        {
+          "step": 40,
+          "loss": 0.6932822465896606,
+          "step_ms": 265.47703700089187
+        },
+        {
+          "step": 50,
+          "loss": 0.836721658706665,
+          "step_ms": 265.09853700008534
+        },
+        {
+          "step": 60,
+          "loss": 0.814633309841156,
+          "step_ms": 265.1935270005197
+        }
+      ]
+    },
+    {
+      "arm": "direct_exl3_1.5_reloramuon",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 124780544,
+      "expert_state_vram_gb": 1.849609375,
+      "peak_train_vram_gb": 11.85700798034668,
+      "median_step_ms": 130.7335179999427,
+      "tokens_per_sec": 15665.45466940542,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.7682159514648035,
+        "ppl": 5.860388811450934,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.7525978975824389,
+        "ppl": 2.122506915920851,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": {
+        "nll": 0.7632985405862939,
+        "ppl": 2.14534105681383,
+        "eval_tokens": 9133
+      },
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 2.2044968605041504,
+          "step_ms": 155.20863799974904
+        },
+        {
+          "step": 10,
+          "loss": 0.9195677638053894,
+          "step_ms": 129.61416299913253
+        },
+        {
+          "step": 20,
+          "loss": 0.6529432535171509,
+          "step_ms": 131.40209300036076
+        },
+        {
+          "step": 30,
+          "loss": 0.7092624306678772,
+          "step_ms": 130.00496300082887
+        },
+        {
+          "step": 40,
+          "loss": 0.8009178638458252,
+          "step_ms": 131.36616299925663
+        },
+        {
+          "step": 50,
+          "loss": 0.9247734546661377,
+          "step_ms": 130.42855200001213
+        },
+        {
+          "step": 60,
+          "loss": 0.8631353974342346,
+          "step_ms": 129.85856199884438
+        }
+      ]
+    },
+    {
+      "arm": "direct_exl3_3.5_reloramuon",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "1288d7146a2e65ad1cafdd60565b9f59d105ca32ab6586d2db306bfab853c9ab",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 124780544,
+      "expert_state_vram_gb": 3.349609375,
+      "peak_train_vram_gb": 13.35798454284668,
+      "median_step_ms": 132.46944799993798,
+      "tokens_per_sec": 15460.168596769263,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.5053498236827334,
+        "ppl": 4.505729565532692,
+        "eval_tokens": 9133
+      },
+      "eval_native": {
+        "nll": 0.676150464491451,
+        "ppl": 1.9662938264334628,
+        "eval_tokens": 9133
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": {
+        "nll": 0.677913304002682,
+        "ppl": 1.9697631439079115,
+        "eval_tokens": 9133
+      },
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.869486927986145,
+          "step_ms": 121.94400999942445
+        },
+        {
+          "step": 10,
+          "loss": 0.8319104313850403,
+          "step_ms": 131.75117200080422
+        },
+        {
+          "step": 20,
+          "loss": 0.6018268465995789,
+          "step_ms": 133.68907299991406
+        },
+        {
+          "step": 30,
+          "loss": 0.6085593104362488,
+          "step_ms": 131.56511200031673
+        },
+        {
+          "step": 40,
+          "loss": 0.680091917514801,
+          "step_ms": 133.04605299890682
+        },
+        {
+          "step": 50,
+          "loss": 0.834435760974884,
+          "step_ms": 132.29457200031902
+        },
+        {
+          "step": 60,
+          "loss": 0.8389682769775391,
+          "step_ms": 131.1136530002841
+        }
+      ]
+    },
+    {
+      "arm": "bf16_lora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "mxfp4_fp8_lora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "nvfp4_fp8_lora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "nf4_lora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "int8_lora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "naive_exl3_3.0_lora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "direct_exl3_2.5_peft",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "direct_exl3_3.0_peft",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "direct_exl3_3.5_peft",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "direct_exl3_4.0_peft",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "direct_exl3_3.0_hlora",
+      "error": "strides should be multiple of 16 bytes"
+    },
+    {
+      "arm": "direct_exl3_3.5_hlora",
+      "error": "strides should be multiple of 16 bytes"
+    }
+  ]
+}

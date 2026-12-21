@@ -1,0 +1,173 @@
+{
+  "layer_gib": 3.0750732421875,
+  "full_48l_gib": 147.603515625,
+  "speed_rows": [
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed H-LoRA/ReLoRA (r=16)",
+      "median_ms": 9.529920101165771,
+      "min_ms": 9.518272399902344,
+      "peak_vram_gb": 5.250152111053467,
+      "speedup_vs_mxfp4_qlora": 4.332670112832226,
+      "speedup_vs_mxfp4_direct_sr": 10.181617366144609,
+      "speedup_vs_naive_exl3": 21.884758506473457
+    },
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed PEFT LoRA (r=16)",
+      "median_ms": 8.619056224822998,
+      "min_ms": 8.608927726745605,
+      "peak_vram_gb": 5.418487071990967,
+      "speedup_vs_mxfp4_qlora": 4.790547703016978,
+      "speedup_vs_mxfp4_direct_sr": 11.257613069114493,
+      "speedup_vs_naive_exl3": 24.19754490048973
+    },
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed Direct (fwd+dgrad+wg)",
+      "median_ms": 23.127056121826172,
+      "min_ms": 23.105663299560547,
+      "peak_vram_gb": 13.033080577850342,
+      "speedup_vs_mxfp4_qlora": 1.785354771592937,
+      "speedup_vs_mxfp4_direct_sr": 4.195518854145378,
+      "speedup_vs_naive_exl3": 9.018008989184377
+    },
+    {
+      "workload": "inkling2_k8_T512_zipf",
+      "k": 8,
+      "T": 512,
+      "mode": "EXL3 2.15b Mixed Direct (+Hot-EF/8)",
+      "median_ms": 124.41336059570312,
+      "min_ms": 124.40265655517578,
+      "peak_vram_gb": 13.033080577850342,
+      "speedup_vs_mxfp4_qlora": 0.3318775395367468,
+      "speedup_vs_mxfp4_direct_sr": 0.779900161328422,
+      "speedup_vs_naive_exl3": 1.67634729100954
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed H-LoRA/ReLoRA (r=16)",
+      "median_ms": 19.304336547851562,
+      "min_ms": 19.289695739746094,
+      "peak_vram_gb": 7.333008766174316,
+      "speedup_vs_mxfp4_qlora": 2.5113528185663276,
+      "speedup_vs_mxfp4_direct_sr": 5.410701359308023,
+      "speedup_vs_naive_exl3": 11.477731930894004
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed PEFT LoRA (r=16)",
+      "median_ms": 16.27289581298828,
+      "min_ms": 16.25708770751953,
+      "peak_vram_gb": 6.443848609924316,
+      "speedup_vs_mxfp4_qlora": 2.9791870209914006,
+      "speedup_vs_mxfp4_direct_sr": 6.418648604425575,
+      "speedup_vs_naive_exl3": 13.615892496721631
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed Direct (fwd+dgrad+wg)",
+      "median_ms": 32.47919845581055,
+      "min_ms": 32.462623596191406,
+      "peak_vram_gb": 14.055419445037842,
+      "speedup_vs_mxfp4_qlora": 1.4926476731240546,
+      "speedup_vs_mxfp4_direct_sr": 3.2159044855158316,
+      "speedup_vs_naive_exl3": 6.821904804746221
+    },
+    {
+      "workload": "inkling2_k8_T2048_zipf",
+      "k": 8,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed Direct (+Hot-EF/8)",
+      "median_ms": 133.7711181640625,
+      "min_ms": 133.74227905273438,
+      "peak_vram_gb": 14.055419445037842,
+      "speedup_vs_mxfp4_qlora": 0.3624100677736886,
+      "speedup_vs_mxfp4_direct_sr": 0.7808112949455812,
+      "speedup_vs_naive_exl3": 1.656336607190928
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed H-LoRA/ReLoRA (r=16)",
+      "median_ms": 17.2542085647583,
+      "min_ms": 17.232799530029297,
+      "peak_vram_gb": 6.821717262268066,
+      "speedup_vs_mxfp4_qlora": 2.616173313924024,
+      "speedup_vs_mxfp4_direct_sr": 5.8640765596551345,
+      "speedup_vs_naive_exl3": 12.489706449947434
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed PEFT LoRA (r=16)",
+      "median_ms": 14.72596788406372,
+      "min_ms": 14.707327842712402,
+      "peak_vram_gb": 6.126038551330566,
+      "speedup_vs_mxfp4_qlora": 3.0653333183518625,
+      "speedup_vs_mxfp4_direct_sr": 6.870855674586652,
+      "speedup_vs_naive_exl3": 14.63401262970373
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed Direct (fwd+dgrad+wg)",
+      "median_ms": 30.524255752563477,
+      "min_ms": 30.51148796081543,
+      "peak_vram_gb": 13.728911876678467,
+      "speedup_vs_mxfp4_qlora": 1.4788239348377583,
+      "speedup_vs_mxfp4_direct_sr": 3.3147409332495434,
+      "speedup_vs_naive_exl3": 7.059959192679152
+    },
+    {
+      "workload": "inkling2_k6_T2048_zipf",
+      "k": 6,
+      "T": 2048,
+      "mode": "EXL3 2.15b Mixed Direct (+Hot-EF/8)",
+      "median_ms": 131.80956268310547,
+      "min_ms": 131.7821044921875,
+      "peak_vram_gb": 13.728911876678467,
+      "speedup_vs_mxfp4_qlora": 0.342463771832131,
+      "speedup_vs_mxfp4_direct_sr": 0.7676226059808378,
+      "speedup_vs_naive_exl3": 1.6349344889194557
+    }
+  ],
+  "offload_4l_4mb_hlora": {
+    "n_layers": 4,
+    "microbatches": 4,
+    "T": 2048,
+    "gpu_resident_ms": 307.28059400098573,
+    "offload_ms": 368.7018149994401,
+    "overhead_pct": 19.988643018002413,
+    "peak_vram_gb": 11.390739440917969,
+    "pinned_sysram_gb": 12.240966796875,
+    "proj_48l_step_s": 4.424421779993281,
+    "proj_48l_tok_per_s": 1851.5413781396853,
+    "manager_summary": {
+      "num_layers": 4,
+      "gpu_resident_layers": 0,
+      "offloaded_layers": 4,
+      "gpu_trellis_mib": 6267.375,
+      "cpu_pinned_mib": 12534.75,
+      "total_h2d_mib": 0.0,
+      "total_d2h_mib": 0.0,
+      "h2d_copies": 0,
+      "h2d_hits": 0
+    }
+  }
+}

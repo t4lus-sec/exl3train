@@ -1,0 +1,275 @@
+{
+  "config": {
+    "dataset": "gsm8k",
+    "track": "direct",
+    "steps": 60,
+    "eval_batches": 20,
+    "batch_size": 4,
+    "seq_len": 512,
+    "num_layers": 16,
+    "lora_rank": 16,
+    "lr_direct": 3e-05,
+    "lr_lora": 0.0002,
+    "seed": 42,
+    "arms": "direct_bf16,direct_exl3_ef_3.0,direct_exl3_ef_3.5,direct_exl3_ef_4.0,direct_exl3_ef1_3.0,direct_exl3_sr_3.0",
+    "out": "/content/exl3_train/eval/olmoe_direct_exl3_hi.json"
+  },
+  "results": [
+    {
+      "arm": "direct_bf16",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "b7508124682f9abe1f712bdfbcb3590ddfb91bf933b590438c15f58f744241dc",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 6442450944,
+      "expert_state_vram_gb": 12.0,
+      "peak_train_vram_gb": 50.7607798576355,
+      "median_step_ms": 244.2235855000945,
+      "tokens_per_sec": 8385.758467210808,
+      "flush_commit_ms": null,
+      "eval_step0": {
+        "nll": 1.5132608367674307,
+        "ppl": 4.541515817196895,
+        "eval_tokens": 7719
+      },
+      "eval_native": {
+        "nll": 0.7091170900503362,
+        "ppl": 2.032196220072278,
+        "eval_tokens": 7719
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.866821050643921,
+          "step_ms": 302.1482479998667
+        },
+        {
+          "step": 10,
+          "loss": 0.8379675149917603,
+          "step_ms": 244.3215009998312
+        },
+        {
+          "step": 20,
+          "loss": 0.5703479051589966,
+          "step_ms": 244.22417000005225
+        },
+        {
+          "step": 30,
+          "loss": 0.5690140724182129,
+          "step_ms": 243.782721000116
+        },
+        {
+          "step": 40,
+          "loss": 0.6936542987823486,
+          "step_ms": 244.22657099967182
+        },
+        {
+          "step": 50,
+          "loss": 0.8207376003265381,
+          "step_ms": 243.56179099959263
+        },
+        {
+          "step": 60,
+          "loss": 0.8204683661460876,
+          "step_ms": 244.36464100017474
+        }
+      ]
+    },
+    {
+      "arm": "direct_exl3_ef_3.0",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "b7508124682f9abe1f712bdfbcb3590ddfb91bf933b590438c15f58f744241dc",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 7340032,
+      "expert_state_vram_gb": 5.392578125,
+      "peak_train_vram_gb": 16.867311477661133,
+      "median_step_ms": 239.5428400000128,
+      "tokens_per_sec": 8549.61893246273,
+      "flush_commit_ms": 4504.304936999688,
+      "eval_step0": {
+        "nll": 1.5289940699222622,
+        "ppl": 4.613533595102404,
+        "eval_tokens": 7719
+      },
+      "eval_native": {
+        "nll": 1.519654095906454,
+        "ppl": 4.570643917231563,
+        "eval_tokens": 7719
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.9086124897003174,
+          "step_ms": 277.2835750001832
+        },
+        {
+          "step": 10,
+          "loss": 1.3271101713180542,
+          "step_ms": 239.91693000016312
+        },
+        {
+          "step": 20,
+          "loss": 1.262961983680725,
+          "step_ms": 253.39446199996019
+        },
+        {
+          "step": 30,
+          "loss": 1.2867639064788818,
+          "step_ms": 239.5956599998499
+        },
+        {
+          "step": 40,
+          "loss": 1.6029610633850098,
+          "step_ms": 253.14835200015295
+        },
+        {
+          "step": 50,
+          "loss": 1.6136655807495117,
+          "step_ms": 239.53575999985333
+        },
+        {
+          "step": 60,
+          "loss": 1.4316158294677734,
+          "step_ms": 252.56614199997784
+        }
+      ]
+    },
+    {
+      "arm": "direct_exl3_ef_3.5",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "b7508124682f9abe1f712bdfbcb3590ddfb91bf933b590438c15f58f744241dc",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 7340032,
+      "expert_state_vram_gb": 5.767578125,
+      "peak_train_vram_gb": 17.371217727661133,
+      "median_step_ms": 240.4751149997537,
+      "tokens_per_sec": 8516.473731604608,
+      "flush_commit_ms": 5296.311329999298,
+      "eval_step0": {
+        "nll": 1.5145224383155644,
+        "ppl": 4.547249016328763,
+        "eval_tokens": 7719
+      },
+      "eval_native": {
+        "nll": 1.5074141737648452,
+        "ppl": 4.515040576017299,
+        "eval_tokens": 7719
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.869486927986145,
+          "step_ms": 240.92109499997605
+        },
+        {
+          "step": 10,
+          "loss": 1.3322263956069946,
+          "step_ms": 240.31068499971298
+        },
+        {
+          "step": 20,
+          "loss": 1.2484675645828247,
+          "step_ms": 257.26086699978623
+        },
+        {
+          "step": 30,
+          "loss": 1.267065405845642,
+          "step_ms": 240.87164499997016
+        },
+        {
+          "step": 40,
+          "loss": 1.5806806087493896,
+          "step_ms": 257.1709670000928
+        },
+        {
+          "step": 50,
+          "loss": 1.6043260097503662,
+          "step_ms": 240.24853399987478
+        },
+        {
+          "step": 60,
+          "loss": 1.4224354028701782,
+          "step_ms": 256.6682469996522
+        }
+      ]
+    },
+    {
+      "arm": "direct_exl3_ef_4.0",
+      "track": "direct",
+      "dataset": "gsm8k",
+      "train_digest": "4b6166e1b778cef43e4a7eb2594baed289f5018b8b302e79cf79cd7cf81ed0ca",
+      "eval_digest": "b7508124682f9abe1f712bdfbcb3590ddfb91bf933b590438c15f58f744241dc",
+      "num_layers": 16,
+      "num_steps": 60,
+      "trainable_params": 7340032,
+      "expert_state_vram_gb": 6.142578125,
+      "peak_train_vram_gb": 17.83801507949829,
+      "median_step_ms": 238.88530949989217,
+      "tokens_per_sec": 8573.151711536806,
+      "flush_commit_ms": 5403.310595999756,
+      "eval_step0": {
+        "nll": 1.5239802308613224,
+        "ppl": 4.590459972206691,
+        "eval_tokens": 7719
+      },
+      "eval_native": {
+        "nll": 1.519101995741677,
+        "ppl": 4.568121160443023,
+        "eval_tokens": 7719
+      },
+      "eval_post_merge_bf16": null,
+      "eval_post_direct_commit": null,
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 1.87876296043396,
+          "step_ms": 238.97629500061157
+        },
+        {
+          "step": 10,
+          "loss": 1.3357117176055908,
+          "step_ms": 238.7196750005387
+        },
+        {
+          "step": 20,
+          "loss": 1.267713189125061,
+          "step_ms": 256.3332879999507
+        },
+        {
+          "step": 30,
+          "loss": 1.289665699005127,
+          "step_ms": 239.23188499975367
+        },
+        {
+          "step": 40,
+          "loss": 1.607033133506775,
+          "step_ms": 255.03087700053584
+        },
+        {
+          "step": 50,
+          "loss": 1.6057605743408203,
+          "step_ms": 239.06562499996653
+        },
+        {
+          "step": 60,
+          "loss": 1.4254748821258545,
+          "step_ms": 255.0690570005827
+        }
+      ]
+    }
+  ]
+}
